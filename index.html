@@ -169,9 +169,8 @@ function pinta(){
     $('vp1').textContent=`${q[0]} (${f(a)})`;$('vp2').textContent=`${q[1]} (${f(b)})`;$('vp1').setAttribute('aria-pressed',v1);$('vp2').setAttribute('aria-pressed',!v1)}
   let h=`<h2>${li==='l'?HL[e.h]:HN[e.h]}</h2>`;
   const xi=e.h===5?it.findIndex(y=>y[0]==='h'&&y[1]==='Exame de consciência'):-1;
-  h+=xi<0?lista(it,g):lista(it.slice(0,xi),g)+exame()+`<h3>${tit('Eu me confesso','Confíteor')}</h3>`+lista(it.slice(xi+2),g);
+  h+=xi<0?lista(it,g):lista(it.slice(0,xi),g)+exame()+`<h3>${tit('Eu me confesso','Confíteor')}</h3>`+lista(it.slice(xi+2,xi+3),g)+INT+lista(it.slice(xi+3),g);
   if(usou)h+='<p class="nt">° Texto feito ou traduzido para este livrinho, sem revisão.</p>';
-  if(e.h===5)h+=INT;
   h+=`<button type="button" id="prh">${e.h===6?'Hora seguinte: Laudes':e.h<5?'Hora seguinte: '+HN[e.h+1]:'Ofício das Leituras de amanhã'} →</button>`;
   $('hora').innerHTML=h;if($('exac')){exat();inliga()}$('qual').textContent=HN[e.h];$('qual').setAttribute('aria-label','Hora: '+HN[e.h]+'. Escolher outra');
   document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===e.h));
